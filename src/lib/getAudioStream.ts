@@ -1,5 +1,6 @@
 import { spawn, type ChildProcess } from "child_process";
 import { getCookieOption } from "./getCookieOption.ts";
+import { getProxyOption } from "./getProxyOption.ts";
 
 export const getAudioStream = async (url: string): Promise<{ stream: NodeJS.ReadableStream; process: ChildProcess }> => {
   const ytDlp = spawn("yt-dlp", [
@@ -7,6 +8,7 @@ export const getAudioStream = async (url: string): Promise<{ stream: NodeJS.Read
     "-o", "-",
     "-f", "ba/b",
     ...getCookieOption(),
+    ...getProxyOption(),
     "--no-playlist",
     // "--quiet",
     // "--no-warnings",

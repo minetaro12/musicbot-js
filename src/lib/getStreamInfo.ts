@@ -1,6 +1,7 @@
 import { spawn } from "child_process";
 import type { Queue } from "../type/queue.ts";
 import { getCookieOption } from "./getCookieOption.ts";
+import { getProxyOption } from "./getProxyOption.ts";
 
 export const getStreamInfo = async (url: string): Promise<Queue[]> => {
   const ytDlp = spawn("yt-dlp", [
@@ -8,6 +9,7 @@ export const getStreamInfo = async (url: string): Promise<Queue[]> => {
     "--flat-playlist",
     "--print", "%(.{title,url,thumbnails,duration})j",
     ...getCookieOption(),
+    ...getProxyOption(),
     // "--quiet",
     // "--no-warnings",
     "--js-runtimes", "node"
